@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOMO LUXE PERFUMES</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-all">
+  <header class="tl-header">
+    <div class="tl-brand">
+      <span class="tl-mono">TL</span>
+      <div>
+        <h1>TOMO LUXE</h1>
+        <p id="categorySubtitle">PERFUMES</p>
+      </div>
+    </div>
+
+    <div class="tl-controls">
+      <div class="search-wrapper">
+        <input
+          id="perfumeSearchInput"
+          type="search"
+          placeholder="Buscar perfume o marca..."
+          autocomplete="off"
+        />
+        <button id="clearSearchBtn" type="button" aria-label="Limpiar búsqueda">✕</button>
+        <div id="searchSuggestions" class="search-suggestions"></div>
+      </div>
+
+      <nav class="tl-filters" aria-label="Categorías">
+        <button class="filter-btn active" type="button" data-category="all">Todos</button>
+        <button class="filter-btn" type="button" data-category="damas">Damas</button>
+        <button class="filter-btn" type="button" data-category="hombres">Hombres</button>
+        <button class="filter-btn" type="button" data-category="unisex">Unisex</button>
+      </nav>
+
+      <button id="openCartBtn" class="tl-cart-btn" type="button">
+        CARRITO (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <section class="tl-hero" aria-label="Portada Tomo Luxe">
+    <div class="tl-hero-inner">
+      <p class="tl-hero-script">Fragancias que resaltan tu esencia</p>
+      <h2 class="tl-hero-title">LUJO EN CADA GOTA</h2>
+
+      <div class="tl-deck">
+        <div id="vinylPlatter" class="vinyl-platter" title="Toca para pausar o reanudar">
+          <img src="img/tomo-luxe-perfumes.png" alt="Disco Tomo Luxe" />
+        </div>
+        <div class="tl-deck-controls" aria-hidden="true">
+          <span class="tl-deck-knob"></span>
+          <span class="tl-deck-bars"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+
+      <p class="tl-hero-sub">
+        DESCUBRE NUESTRA COLECCIÓN EXCLUSIVA DE PERFUMERÍA PARA DAMAS, CABALLEROS Y UNISEX.
+      </p>
+
+      <div class="tl-hero-categories" aria-label="Acceso rápido por categoría">
+        <a href="#catalogSection" class="tl-hero-cat-btn" data-hero-cat="hombres">Hombres</a>
+        <a href="#catalogSection" class="tl-hero-cat-btn" data-hero-cat="damas">Mujeres</a>
+        <a href="#catalogSection" class="tl-hero-cat-btn" data-hero-cat="unisex">Unisex</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="catalogSection" class="tl-main">
+    <h2 class="tl-section-title">DAMAS, CABALLEROS &amp; UNISEX</h2>
+    <div id="productsGrid" class="products-grid"></div>
+  </main>
+
+  <!-- Modal Carrito -->
+  <div id="cartModal" class="tl-overlay" aria-hidden="true">
+    <div class="tl-backdrop" id="closeCartBackdrop"></div>
+    <div class="tl-sheet tl-sheet-dark modal-content" role="dialog" aria-modal="true">
+      <button id="closeCartBtn" type="button" class="tl-x" aria-label="Cerrar carrito">✕</button>
+      <h2>Tu carrito</h2>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-footer">
+        <p>Total: <strong id="cartTotal">$0</strong></p>
+        <button id="cartGoCheckoutBtn" type="button" class="tl-pay-now-btn">Pagar ahora</button>
+        <button id="whatsappOrderBtn" type="button" class="tl-btn-wa-dark">Pedir por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detalle / Zoom del Perfume -->
+  <div id="tlDetailModal" class="tl-overlay" aria-hidden="true">
+    <div class="tl-backdrop" data-tl-close="detail"></div>
+    <div class="tl-sheet tl-sheet-light" role="dialog" aria-modal="true">
+      <button type="button" class="tl-x tl-x-light" id="tlCloseDetail" aria-label="Cerrar">✕</button>
+
+      <div class="tl-pdp">
+        <div class="tl-pdp-gallery">
+          <div class="tl-pdp-thumbs">
+            <button type="button" class="tl-thumb active" data-tl-zoom="1">
+              <img id="pmThumb1" src="" alt="" />
+            </button>
+            <button type="button" class="tl-thumb" data-tl-zoom="1.65">
+              <img id="pmThumb2" src="" alt="" />
+            </button>
+            <button type="button" class="tl-thumb" data-tl-zoom="2.2">
+              <img id="pmThumb3" src="" alt="" />
+            </button>
+          </div>
+          <div class="tl-pdp-main" id="tlZoomStage">
+            <img id="tlDetailImg" src="" alt="" />
+          </div>
+        </div>
+
+        <div class="tl-pdp-info">
+          <span id="tlDetailCat" class="tl-pdp-cat"></span>
+          <h2 id="tlDetailName"></h2>
+          <p id="tlDetailBrand" class="tl-pdp-brand"></p>
+
+          <div class="tl-pdp-meta-row">
+            <div><small>Marca</small><strong id="tlDetailMetaBrand"></strong></div>
+            <div><small>Categoría</small><strong id="tlDetailMetaCat"></strong></div>
+            <div><small>Código</small><strong id="tlDetailRef"></strong></div>
+          </div>
+
+          <div class="tl-pdp-about">
+            <h3>Sobre este perfume</h3>
+            <p id="tlDetailDesc"></p>
+          </div>
+
+          <div class="tl-pdp-price-box">
+            <div id="tlDetailPrice" class="tl-pdp-price"></div>
+            <small>Impuestos incluidos. Envío calculado en el pago.</small>
+            <div class="tl-stock"><span class="tl-dot"></span> En existencias</div>
+
+            <div class="tl-qty">
+              <button type="button" id="tlQtyMinus">−</button>
+              <span id="tlQtyVal">1</span>
+              <button type="button" id="tlQtyPlus">+</button>
+            </div>
+
+            <button type="button" id="tlDetailAddBtn" class="tl-btn-cart">Agregar al carrito</button>
+            <button type="button" id="tlDetailBuyBtn" class="tl-btn-buy">Pagar ahora</button>
+
+            <div class="tl-installments">
+              <strong>TOMO LUXE PAY</strong>
+              <span>Paga con Wompi, Nequi, Bancolombia o WhatsApp.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Checkout / Pago -->
+  <div id="tlCheckoutModal" class="tl-overlay" aria-hidden="true">
+    <div class="tl-backdrop" data-tl-close="checkout"></div>
+    <div class="tl-sheet tl-sheet-light" role="dialog" aria-modal="true">
+      <button type="button" class="tl-x tl-x-light" id="tlCloseCheckout" aria-label="Cerrar">✕</button>
+
+      <div class="tl-chk-layout">
+        <form id="tlCheckoutForm" class="tl-chk-main">
+          <div class="tl-chk-topbar">
+            <strong>TOMO LUXE</strong>
+            <span id="tlCheckoutModeBadge" class="tl-chk-badge">Pagar ahora</span>
+          </div>
+
+          <section class="tl-chk-sec">
+            <div class="tl-chk-head"><h3>Contacto</h3></div>
+            <input type="email" id="chkEmail" placeholder="Correo electrónico" required />
+            <label class="tl-chk-check">
+              <input type="checkbox" id="chkNews" checked />
+              <span>Enviarme novedades y ofertas por correo electrónico</span>
+            </label>
+          </section>
+
+          <section class="tl-chk-sec">
+            <h3>Entrega</h3>
+            <select id="chkCountry">
+              <option value="Colombia" selected>País / Región: Colombia</option>
+            </select>
+            <div class="tl-grid-2">
+              <input type="text" id="chkFirstName" placeholder="Nombre" required />
+              <input type="text" id="chkLastName" placeholder="Apellidos" required />
+            </div>
+            <input type="text" id="chkIdDoc" inputmode="numeric" placeholder="Cédula/NIT/Pasaporte (Obligatorio, solo números)" required />
+            <input type="text" id="chkAddress" placeholder="Dirección" required />
+            <input type="text" id="chkApt" placeholder="Casa, apartamento, etc. (opcional)" />
+            <div class="tl-grid-3">
+              <input type="text" id="chkCity" placeholder="Ciudad" required />
+              <select id="chkDept">
+                <option value="Cesar" selected>Cesar</option>
+                <option value="Atlántico">Atlántico</option>
+                <option value="Bogotá D.C.">Bogotá D.C.</option>
+                <option value="Antioquia">Antioquia</option>
+                <option value="Valle del Cauca">Valle del Cauca</option>
+                <option value="Santander">Santander</option>
+                <option value="Bolívar">Bolívar</option>
+                <option value="Magdalena">Magdalena</option>
+                <option value="La Guajira">La Guajira</option>
+              </select>
+              <input type="text" id="chkZip" placeholder="Código postal" />
+            </div>
+            <input type="tel" id="chkPhone" placeholder="Teléfono" required />
+          </section>
+
+          <section class="tl-chk-sec">
+            <h3>Método de envío</h3>
+            <label class="tl-opt-card active">
+              <input type="radio" name="tlShipping" value="free" data-cost="0" checked />
+              <div>
+                <strong>Envío nacional GRATIS · Coordinadora o Interrapidísimo</strong>
+                <small>Despacho en 24–48 h hábiles (lunes a sábado).</small>
+              </div>
+              <b>GRATIS</b>
+            </label>
+            <label class="tl-opt-card">
+              <input type="radio" name="tlShipping" value="express" data-cost="35000" />
+              <div>
+                <strong>Envío Express · Despacho el mismo día</strong>
+                <small>Sale hoy si compras antes de las 4:00 p. m., con prioridad.</small>
+              </div>
+              <b>$ 35.000,00</b>
+            </label>
+          </section>
+
+          <section class="tl-chk-sec">
+            <h3>Método de pago</h3>
+            <p class="tl-muted">Elige cómo deseas pagar tu pedido:</p>
+
+            <label class="tl-opt-card active">
+              <input type="radio" name="tlPayMethod" value="Wompi (Tarjeta / PSE)" checked />
+              <div>
+                <strong>Wompi · Tarjeta o PSE</strong>
+                <small>VISA, Mastercard, AMEX y PSE.</small>
+              </div>
+              <span class="tl-pay-pills">ONLINE</span>
+            </label>
+
+            <label class="tl-opt-card">
+              <input type="radio" name="tlPayMethod" value="Nequi / Bancolombia" />
+              <div>
+                <strong>Nequi / Transferencia Bancolombia</strong>
+                <small>Envía el comprobante por WhatsApp para despachar.</small>
+              </div>
+              <span class="tl-pay-pills">QR / TRANSF</span>
+            </label>
+
+            <label class="tl-opt-card">
+              <input type="radio" name="tlPayMethod" value="Contra entrega" />
+              <div>
+                <strong>Pago contra entrega</strong>
+                <small>Pagas en efectivo al recibir tu perfume.</small>
+              </div>
+              <span class="tl-pay-pills">EFECTIVO</span>
+            </label>
+          </section>
+
+          <section class="tl-chk-sec">
+            <h3>Dirección de facturación</h3>
+            <label class="tl-opt-card active">
+              <input type="radio" name="tlBilling" value="same" checked />
+              <div><strong>La misma dirección de envío</strong></div>
+            </label>
+            <label class="tl-opt-card">
+              <input type="radio" name="tlBilling" value="diff" />
+              <div><strong>Usar una dirección de facturación distinta</strong></div>
+            </label>
+            <div id="tlAltBillingBox" class="tl-alt-billing" hidden>
+              <input type="text" id="chkBillingAddress" placeholder="Dirección de facturación" />
+            </div>
+          </section>
+
+          <section class="tl-chk-sec">
+            <h3>Agregar propina</h3>
+            <label class="tl-opt-card">
+              <input type="checkbox" id="chkTip" />
+              <div><strong>Da una muestra de apoyo al equipo de TOMO LUXE</strong></div>
+              <b>$ 5.000,00</b>
+            </label>
+          </section>
+
+          <div class="tl-chk-actions">
+            <button type="submit" id="tlPaySubmitBtn" class="tl-btn-wompi">Confirmar pedido</button>
+            <button type="button" id="tlCheckoutWaBtn" class="tl-btn-wa">Enviar pedido por WhatsApp</button>
+          </div>
+          <p id="tlCheckoutStatus" class="tl-disc-msg" aria-live="polite"></p>
+
+          <div id="tlOrderCompleteBox" class="tl-order-complete" hidden>
+            <p class="tl-order-ok">Pedido registrado. ¿Necesitas ayuda con esta compra?</p>
+            <button type="button" id="tlRefundBtn" class="tl-btn-refund">Solicitar reembolso</button>
+
+            <div id="tlRefundFormBox" class="tl-refund-box" hidden>
+              <label for="tlRefundReason">¿Por qué deseas reembolsar tu compra?</label>
+              <textarea
+                id="tlRefundReason"
+                rows="3"
+                placeholder="Escribe tu queja o motivo del reembolso..."
+              ></textarea>
+              <button type="button" id="tlRefundSendBtn" class="tl-btn-refund-send">
+                Enviar solicitud de reembolso
+              </button>
+              <p id="tlRefundStatus" class="tl-disc-msg" aria-live="polite"></p>
+            </div>
+          </div>
+        </form>
+
+        <aside class="tl-chk-side">
+          <div id="tlChkItems"></div>
+          <div class="tl-disc-box">
+            <input type="text" id="tlDiscInput" placeholder="Código de descuento" />
+            <button type="button" id="tlDiscApply">Aplicar</button>
+          </div>
+          <p id="tlDiscMsg" class="tl-disc-msg"></p>
+          <div class="tl-lines">
+            <div><span>Subtotal</span><span id="tlChkSub">$ 0,00</span></div>
+            <div><span>Descuento</span><span id="tlChkDisc">$ 0,00</span></div>
+            <div><span>Envío</span><span id="tlChkShip">GRATIS</span></div>
+            <div><span>Propina</span><span id="tlChkTip">$ 0,00</span></div>
+            <div class="tl-total"><span>Total</span><strong id="tlChkTotal">COP $ 0,00</strong></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
